@@ -1,5 +1,5 @@
 ---
-Attitude: 95
+Attitude: 100
 dg-publish: true
 ---
 
