@@ -19,3 +19,5 @@ Fleet/README.md
 
 # dm ignore scripts, game, other
 **/dm-ignore/**
+# DM-machine push script
+Push to players.sh

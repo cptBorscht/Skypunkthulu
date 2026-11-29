@@ -8,4 +8,3 @@ Unlocked the brass capsule through understanding of [[Keid]] and [[Quinn]]'s anc
 C - E - L - E - S - T  
 
 Kovo and Keid figured it out! Parsed the location of "our people".  What will you find when you travel there?
-

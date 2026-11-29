@@ -48,7 +48,7 @@ hostile red through to allied green. They shift between sessions.
 - [[Alonzo Montemerrat]]
 - [[Bardle Shanksworth]]
 - [[Bernice Weekend AKA Smarts]]
-- [[Cyndil _Jessie_ Trueshot]]
+- [[Cyndil (Jessie) Trueshot]]
 - [[Doc Furn]]
 - [[Dream-Priestess Fiona]]
 - [[Elba Zabili]]
@@ -66,20 +66,22 @@ hostile red through to allied green. They shift between sessions.
 
 ## Threads Still Open
 
-- [[Espionage in Izel]]
-- [[Find Kovo's Hidden Stash]]
-- [[Fuck Off and Start A Zoo]]
-- [[Mysterious Bal Bal Deck]]
-- [[Orphan Crushing Machine]]
-- [[Project Joining]]
-- [[Read Fiona's Books]]
-- [[Research the Occulare]]
-- [[The Cult of Marcus]]
-- [[Uncover Your Origins]]
-- [[Unlock the Brass Capsule]]
-- [[Unlock the Power to Stop Time]]
-- [[Where's the Collosus Going]]
-- [[Why Are They After Elba]]
+![[DM/Current Quest]]
+
+- [[Active/Espionage in Izel|Espionage in Izel]]
+- [[Active/Find Kovo's Hidden Stash|Find Kovo's Hidden Stash]]
+- [[Active/Fuck Off and Start A Zoo|Fuck Off and Start A Zoo]]
+- [[Active/Mysterious Bal Bal Deck|Mysterious Bal Bal Deck]]
+- [[Active/Orphan Crushing Machine|Orphan Crushing Machine]]
+- [[Active/Project Joining|Project Joining]]
+- [[Active/Read Fiona's Books|Read Fiona's Books]]
+- [[Active/Research the Occulare|Research the Occulare]]
+- [[Active/The Cult of Marcus|The Cult of Marcus]]
+- [[Active/Uncover Your Origins|Uncover Your Origins]]
+- [[Active/Unlock the Brass Capsule|Unlock the Brass Capsule]]
+- [[Active/Unlock the Power to Stop Time|Unlock the Power to Stop Time]]
+- [[Active/Where's the Collosus Going|Where's the Collosus Going]]
+- [[Active/Why Are They After Elba|Why Are They After Elba]]
 
 ---
 

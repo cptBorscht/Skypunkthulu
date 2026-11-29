@@ -4,7 +4,7 @@ A simple item-shop browser for Obsidian, built from four sourcebooks:
 
 | Key | Source | What's in it |
 |-----|--------|--------------|
-| SC | Steampunk Compendium (9-page excerpt, pp. 58–66) | firearms, unique weapons, grenades, modern armor, gun mods |
+| SC | Steampunk Compendium (excerpt pp. 58–66, plus the full PDF in `annex/`) | firearms, unique weapons, grenades, modern armor, gun mods; magic items, power armor, prosthetics (Furn shops) |
 | AC | Airship Campaigns (Skies of Skyaia) | magic items, potions, zap guns, bionics, ship upgrades, eldritch crystals |
 | CM | Sandy Petersen's Cthulhu Mythos for 5e | Mythos gear, alien tech, magic items, forbidden texts |
 | SW | Southlands Worldbook (Kobold Press) | Appendix C magic items, tosculi living items and gear, regional goods |
@@ -23,6 +23,24 @@ A simple item-shop browser for Obsidian, built from four sourcebooks:
 
 `Shops/` holds the Skyaia/Mythos storefronts; `Goa Zo Shops/` holds the five
 Southlands (SW) storefronts, which between them carry every SW item exactly once.
+`Furn Shops/` holds three Steampunk Compendium storefronts, each with a locked
+back room, which between them carry every SC magic item (pp. 65–70), the power
+armor (p. 80), and every prosthetic (pp. 82–84) exactly once.
+
+## Stalls, back rooms, and long descriptions
+
+- **Stalls.** An item row with `"stalls": ["furn-orrery"]` belongs to specific
+  storefronts. It shows only in notes with a matching `stall:` in frontmatter,
+  or in a catalog note with `includeStalled: true`. Generic shops (e.g.
+  `sources: [SC]`) never pick it up.
+- **Back rooms.** `locked: true` in a shop note shows a 🔒 "closed to
+  customers" line above the stock. The stock is still listed for the DM.
+  Back-room notes are `dg-publish: false`. Flip to `locked: false` to open one.
+- **Long descriptions (`*`).** When an item's rules don't fit in a blurb, the
+  full write-up goes in `<X> Shops/_Descriptions/<Item Name>.md`. The row gets
+  `"desc": "<X> Shops/_Descriptions/<Item Name>"`, which puts a clickable
+  **\*** after the item name. List the same links under a "Long descriptions
+  (\*)" heading in the shop note.
 
 > SteamOS note: Linux is case-sensitive about file paths. If you rename anything,
 > keep the capitalization matching the `dv.view("Item Shop/itemshop")` calls.
@@ -76,7 +94,10 @@ in the note's frontmatter shifts which slot is up today; `markup: 0.75` gives
 the 25% discount.
 
 **Categories:** Weapon, Ammunition, Armor, Gun Mod, Explosive, Magic Item, Potion,
-Zap Gun, Bionic, Ship Upgrade, Material, Gear, Mythos Text.
+Zap Gun, Bionic, Prosthetic, Ship Upgrade, Material, Gear, Mythos Text.
+
+(Prosthetics are SC replacement limbs. They need no attunement and are separate
+from AC bionics.)
 
 ## Mechanics tags
 
@@ -87,8 +108,13 @@ AC/CM items that lean on a book-specific subsystem carry `mechanics` tags
 crystal-exhaustion, spelldriving, ship-attunement, eldritch-constructs,
 grimhulk-transformation, carcassite, altitude-rules, bionics-attunement,
 arcane-firearms, yog-sothothery, alien-tech, insanity, mythos-texts,
-mythos-spells, mythos-monsters, dreamlands, tosculi-living-items,
-siltstorm, ravening-disease
+mythos-spells, mythos-monsters, dreamlands, focus-firearms,
+bardic-instruments, wild-magic, tosculi-living-items,
+siltstorm, ravening-disease, madness
+
+`madness` = the Steampunk Compendium's Madness rules (SC pp. 85–86, the DMG
+variant), separate from CM `insanity`. It is **not** banned by default. Flagged
+items stay in stock; see `Furn Shops/_Descriptions/Madness (Steampunk Compendium).md`.
 
 **Banned by default in every shop** (`defaultExcludedMechanics` in the JSON):
 crystal-exhaustion, carcassite, mythos-texts, mythos-spells, mythos-monsters.
@@ -98,7 +124,8 @@ Per-note frontmatter overrides:
 - `excludeMechanics: []` — clear the bans (see *Full Catalog*)
 - `excludeMechanics: [spelldriving, insanity]` — replace the ban list entirely
 - `onlyMechanics: [mythos-monsters]` — show only items with a listed tag
-  (see *The Travelling Butcher*, the sole home of monster-summoning items)
+  (see *The Travelling Butcher*, the sole home of monster-summoning items,
+  and *Wind Chimes for the Wicked*, which gathers the homebrew instruments)
 
 Note: the setting's "shard" flavor (shard constructs, Shardjammer, shard blimps)
 is renamed to **eldritch** throughout this data.

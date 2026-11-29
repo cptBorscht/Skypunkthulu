@@ -1,7 +1,7 @@
 /* Fleet — Dataview view script.
  *
  * Ship note:     await dv.view("Fleet/fleet")
- * Fleet table:   await dv.view("Fleet/fleet", { view: "fleet" })
+ * Fleet table:   await dv.view("Fleet/fleet", { view: "fleet" })   one card per ship
  *
  * Static stat blocks, crew feats, and assignments live in fleet-ships.json
  * (found by filename, anywhere in the vault). A ship note holds only what
@@ -288,28 +288,69 @@ var Fleet = (function () {
       return;
     }
 
-    var rows = pages.map(function (p) {
+    var wrap = dv.container.createEl("div");
+    wrap.style.cssText = "display:flex;flex-wrap:wrap;gap:.75rem;margin:.5rem 0;align-items:flex-start;";
+
+    var sorted = pages.slice().sort(function (a, b) { return String(a.file.name).localeCompare(String(b.file.name)); });
+    sorted.forEach(function (p) {
       var fm = rawFrontmatter(p.file.path);
       var ship = findShip(data, fm, p.file.name);
-      if (!ship) return [p.file.link, "⚠ unknown ship_id `" + fm.ship_id + "`", "", "", "", "", "", ""];
+
+      var box = wrap.createEl("div");
+      box.style.cssText = "flex:1 1 20rem;min-width:18rem;padding:.6rem .8rem .7rem;border-radius:8px;" +
+        "border:1px solid var(--background-modifier-border);background:var(--background-primary-alt);";
+
+      // Header: ship name (link) and captain
+      var title = box.createEl("div");
+      title.style.cssText = "font-size:1.15em;font-weight:600;line-height:1.2;";
+      var a = title.createEl("a", { text: p.file.name, cls: "internal-link" });
+      a.setAttribute("href", p.file.path);
+      a.setAttribute("data-href", p.file.path);
+      var subtitle = box.createEl("div");
+      subtitle.style.cssText = "font-size:.85em;opacity:.75;margin:.1rem 0 .4rem;";
+
+      if (!ship) {
+        subtitle.setText("⚠ unknown ship_id `" + fm.ship_id + "`");
+        return;
+      }
+
       var gun = crewQuality(data, fm);
       var cond = condition(data, fm);
       var feats = crewFeats(data, fm);
       var asg = assignment(data, fm);
       var maxHp = effectiveMax(data, ship, cond);
-      return [
-        p.file.link,
-        fm.captain ? String(fm.captain) : "*unassigned*",
-        asg.label,
-        Math.min(num(fm.hull_hp, maxHp), maxHp) + " / " + maxHp,
-        cond.name,
-        gun.label + " (" + signed(gun.mod) + ")",
-        ship.trackFeats === false ? "*not tracked*" : (feats.chosen.length ? feats.chosen.map(function (f) { return f.name; }).join(", ") : "—"),
-        asg.unlocks.length ? unlockText(asg.unlocks) : "—"
-      ];
-    }).sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); });
+      var hp = Math.min(num(fm.hull_hp, maxHp), maxHp);
 
-    dv.table(["Ship", "Captain", "Assignment", "Hull HP", "Condition", "Crew (Gunnery)", "Crew feats", "Opens"], rows);
+      subtitle.setText((ship.hull || "") + (ship.role ? ", " + ship.role.toLowerCase() : "") +
+        " · Captain: " + (fm.captain ? String(fm.captain).split("[[").join("").split("]]").join("").split("|").pop() : "unassigned"));
+
+      // Assignment line
+      var asgEl = box.createEl("div");
+      asgEl.style.cssText = "margin:0 0 .3rem;";
+      asgEl.createEl("strong", { text: asg.label });
+      if (asg.note) asgEl.createEl("span", { text: " — " + asg.note }).style.opacity = ".75";
+
+      // Stat cards
+      var grid = cardGrid(box);
+      grid.style.margin = ".3rem 0";
+      card(grid, "Hull HP", hp + " / " + maxHp, maxHp < ship.hullMax ? ship.hullMax + " at Pristine" : "");
+      card(grid, "Condition", cond.name, cond.value === null ? "unset" : cond.value + " / " + cond.max);
+      card(grid, "Crew", gun.label, gun.value === null ? "unset" : "Gunnery " + signed(gun.mod));
+
+      // Feats and opened shops as short lines
+      var lines = [];
+      if (ship.trackFeats !== false) {
+        lines.push("**Feats** " + (feats.chosen.length
+          ? feats.chosen.map(function (f) { return f.name + (f.unknown ? " ⚠" : ""); }).join(", ")
+          : "*none*") + " · " + feats.chosen.length + "/" + feats.slots.slots);
+      }
+      if (asg.unlocks.length) lines.push("**Opens** " + unlockText(asg.unlocks));
+      if (lines.length) {
+        var foot = box.createEl("div");
+        foot.style.cssText = "font-size:.85em;margin-top:.2rem;";
+        dv.paragraph(lines.join("  \n"), foot);
+      }
+    });
 
     var allUnlocks = [];
     pages.forEach(function (p) {

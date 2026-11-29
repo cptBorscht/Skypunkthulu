@@ -65,7 +65,17 @@ var ItemShop = (function () {
     var rarities = lower(cfg.rarities);
     var excludeMech = lower(cfg.excludeMechanics);
     var onlyMech = lower(cfg.onlyMechanics);
+    var stalls = lower(cfg.stall ? [].concat(cfg.stall) : []);
     return items.filter(function (it) {
+      /* Stalls: an item with `stalls` belongs to specific storefronts. It only
+       * shows in notes whose `stall` names one of them, or in a note that sets
+       * `includeStalled: true` (the catalogs). */
+      var itemStalls = lower(it.stalls);
+      if (stalls.length) {
+        if (!itemStalls.some(function (s) { return stalls.indexOf(s) >= 0; })) return false;
+      } else if (itemStalls.length && !cfg.includeStalled) {
+        return false;
+      }
       if (sources.length && sources.indexOf(String(it.source).toLowerCase()) < 0) return false;
       if (categories.length && categories.indexOf(String(it.category).toLowerCase()) < 0) return false;
       var mech = lower(it.mechanics);
@@ -149,6 +159,7 @@ var ItemShop = (function () {
     var filtered = filterItems(data.items, {
       sources: cfg.sources, categories: cfg.categories, rarities: cfg.rarities,
       excludeMechanics: excludeMechanics, onlyMechanics: cfg.onlyMechanics,
+      stall: cfg.stall, includeStalled: cfg.includeStalled,
       maxPrice: cfg.maxPrice, rarityEstimates: data.rarityEstimates
     });
     var stocked;
@@ -171,6 +182,7 @@ var ItemShop = (function () {
           (it.mechanics || []).forEach(function (m) { details.push("⚙ " + m); });
           return {
             name: it.name,
+            desc: it.desc || "",
             details: details.join(" · "),
             blurb: it.blurb || "",
             sourceRef: srcName + (it.page ? ", p. " + it.page : ""),
@@ -257,6 +269,9 @@ async function itemShopMain(dv, input) {
     seed: input.seed || fm.seed || "",
     curio: input.curio !== undefined ? !!input.curio : fm.curio === true,
     curioOffset: typeof input.curioOffset === "number" ? input.curioOffset : (typeof fm.curioOffset === "number" ? fm.curioOffset : 0),
+    stall: input.stall || fm.stall || [],
+    includeStalled: input.includeStalled !== undefined ? !!input.includeStalled : fm.includeStalled === true,
+    locked: input.locked !== undefined ? !!input.locked : fm.locked === true,
     calendar: input.calendar || fm.calendar || "Skyaian",
     search: input.search !== undefined ? input.search : (fm.search !== undefined ? fm.search : true)
   };
@@ -304,6 +319,11 @@ async function itemShopMain(dv, input) {
     : shop.total + " items";
   head.createEl("strong", { text: cfg.shop });
   head.createEl("span", { text: "  —  " + sub + (unlockNote ? "  ·  " + unlockNote : "") }).style.opacity = "0.7";
+  if (cfg.locked) {
+    var lockLine = head.createEl("div", { text: "🔒 Back room: closed to customers. Nothing here is for sale until the DM opens it (locked: false)." });
+    lockLine.style.fontSize = "0.85em";
+    lockLine.style.fontStyle = "italic";
+  }
 
   var visibleRows = [];
   if (cfg.search) {
@@ -340,6 +360,20 @@ async function itemShopMain(dv, input) {
       var tr = table.createEl("tr");
       var nameCell = tr.createEl("td");
       nameCell.createEl("strong", { text: row.name });
+      if (row.desc) {
+        /* Long-description items: a clickable * opens the full write-up note. */
+        nameCell.appendText(" ");
+        var star = nameCell.createEl("a", { text: "*", cls: "internal-link" });
+        star.setAttribute("data-href", row.desc);
+        star.setAttribute("href", row.desc);
+        star.setAttribute("title", "Full description: " + row.desc);
+        (function (target) {
+          star.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            app.workspace.openLinkText(target, dv.current().file.path, ev.ctrlKey || ev.metaKey);
+          });
+        })(row.desc);
+      }
       var meta = nameCell.createEl("div", { text: row.details + "  ·  " + row.sourceRef });
       meta.style.fontSize = "0.8em";
       meta.style.opacity = "0.7";

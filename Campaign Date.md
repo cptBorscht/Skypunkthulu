@@ -3,8 +3,8 @@ dg-publish: true
 campaign_date: true
 cal_year: 1224
 cal_month: 1
-cal_day: 11
-cal_label: ""
+cal_day: 12
+cal_label: 01-12-1224
 ---
 
 # Campaign Date
