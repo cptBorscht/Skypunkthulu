@@ -11,6 +11,8 @@
 // while the app runs from its local server stores the file in SAVES_DIR below.
 // If that folder isn't reachable, the view asks the running Cubeventory server,
 // and as a last resort reads a copy placed in <vault home>/views/cubeventory/.
+// With no save at all (the DM's machine has no Cubeventory), it shows the
+// text copy that "Send inventory to DM.sh" writes to SNAPSHOT_DIR.
 //
 // Output: three simplified lists - equipped items first (anything not
 // snapped into the grid when the save was made - Cubeventory stamps each
@@ -20,6 +22,7 @@
 
 const SAVES_DIR = "/Home/dnd/cthulu/inventories/Cubeventory-main/saves";
 const SERVER_URL = "http://127.0.0.1:8737";
+const SNAPSHOT_DIR = "views/cubeventory/snapshots";
 
 const character = (input && input.character) ? input.character : dv.current().file.name;
 
@@ -71,9 +74,15 @@ async function loadSave() {
 
 const raw = await loadSave();
 
-if (!raw) {
+// the text copy sent from the player workstation, for machines without Cubeventory
+const snapshot = raw ? null
+    : await dv.io.load(SNAPSHOT_DIR + "/" + character.replace(/\s+/g, " ").trim() + " inventory.md");
+
+if (!raw && snapshot) {
+    dv.el("div", snapshot);
+} else if (!raw) {
     dv.paragraph("⚠️ No Cubeventory save found for **" + character + "**.");
-    dv.paragraph("Run Cubeventory from its server and use *Save As* - the file lands in `" + SAVES_DIR + "` automatically. (A copy of `" + fileName + "` in `views/cubeventory/` works too.)");
+    dv.paragraph("Run Cubeventory from its server and use *Save As* - the file lands in `" + SAVES_DIR + "` automatically. (A copy of `" + fileName + "` in `views/cubeventory/` works too.) On the DM's machine, run *Send inventory to DM* on the player workstation.");
 } else {
     const save = JSON.parse(raw);
 

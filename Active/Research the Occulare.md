@@ -9,6 +9,6 @@ completed: false
 
 Gather more info about the Occulare, and of the Ghostly Witches (Moirai) intented meaning behind "Where is the Occulare?".  A question that is otherwise oddly phrased at best, and nonsense at worst.  They appeared when you first uttered the word Harmonium.
 
-The Occulare are hunting [[Cyndil (Jessie) Trueshot]].
+The Occulare are hunting [[Cyndil (Jessie) Trueshot]] and [[Glaaza]].
 
 Research is best conducted from the Academian's Skyland of [[Izel]]

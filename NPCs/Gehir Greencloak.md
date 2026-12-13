@@ -1,6 +1,7 @@
 ---
 Attitude: "0"
 dg-publish: true
+deceased: "false"
 ---
 
 ```attitude

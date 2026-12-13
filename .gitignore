@@ -7,6 +7,7 @@
 
 # DM-only notes: secrets, never leave this machine
 DM/
+.obsidian/snippets/dm-diff.css
 
 # Local how-to notes, not for the player workstation
 Fleet/README.md
@@ -22,3 +23,4 @@ Fleet/README.md
 # DM-machine push script
 Push to players.sh
 Push to players.lnk
+Refresh DM colors.sh

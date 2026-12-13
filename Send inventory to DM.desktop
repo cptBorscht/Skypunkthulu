@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Send inventory to DM
+Comment=Send the Cubeventory inventories up to the DM as text
+Exec=konsole -e bash "/home/deck/cthulu/calendar/Skypunkthulu/Send inventory to DM.sh"
+Icon=git
+Terminal=false
+Categories=Utility;
